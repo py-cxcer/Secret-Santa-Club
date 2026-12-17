@@ -1,0 +1,13 @@
+project_id = "secret-santa-club"
+
+[auth]
+enable_signup = true
+enable_anonymous_sign_ins = true
+
+[functions.draw]
+# the function verifies the user's token itself
+verify_jwt = false
+
+[functions.push]
+# the function verifies the user's token itself
+verify_jwt = false
