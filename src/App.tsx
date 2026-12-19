@@ -15,15 +15,25 @@ import Recover from './pages/Recover';
 import Reveal from './pages/Reveal';
 import { MyWishlist, RecipientWishlist } from './pages/Wishlist';
 
+/** The bouncing mascot that sits either side of the site name; still for people who prefer less motion. */
+const HeaderCat = ({ mirrored = false }: { mirrored?: boolean }) => (
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcSet="/assets/characters/santa-cat-still.png" />
+    <img src="/assets/characters/santa-cat-happy.webp" alt="" width={437} height={385} className={`h-auto w-9 min-[360px]:w-11 ${mirrored ? '-scale-x-100' : ''}`} />
+  </picture>
+);
+
 export default function App() {
   const { pathname } = useLocation();
   return (
     <>
       <Snow />
       <div className="relative z-10 mx-auto max-w-3xl px-4 pb-16">
-        <header className="flex items-center justify-between py-2">
-          <Link to="/" className="flex min-h-11 items-center gap-2 font-display text-xl font-bold text-forest">
-            <img src="/assets/characters/santa-cat-still.png" alt="" width={437} height={385} className="h-auto w-11" /> The Secret Santa Club
+        <header className="flex justify-center py-2">
+          <Link to="/" className="flex min-h-11 items-center gap-1.5 whitespace-nowrap font-display text-lg font-bold text-forest min-[360px]:gap-2 min-[360px]:text-xl">
+            <HeaderCat />
+            The Secret Santa Club
+            <HeaderCat mirrored />
           </Link>
         </header>
         <span aria-hidden className="divider" />
